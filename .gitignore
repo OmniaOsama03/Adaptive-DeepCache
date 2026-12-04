@@ -1,0 +1,19 @@
+# Python virtual environment
+.venv/
+
+# Python-generated files
+__pycache__/
+*.pyc
+
+# Test cache
+.pytest_cache/
+
+# Temporary baseline output
+results/baseline_test.png
+
+# SLURM logs
+results/*.out
+results/*.err
+
+# Downloaded Hugging Face models and cache
+.hf-cache/
