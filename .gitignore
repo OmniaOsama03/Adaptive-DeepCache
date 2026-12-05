@@ -17,3 +17,6 @@ results/*.err
 
 # Downloaded Hugging Face models and cache
 .hf-cache/
+
+# Temporary exploratory experiments
+scratch/

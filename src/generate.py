@@ -3,16 +3,7 @@ from pathlib import Path
 import torch
 from diffusers import StableDiffusionPipeline
 
-
-# Model and generation settings
-MODEL_ID = "stable-diffusion-v1-5/stable-diffusion-v1-5"
-
-PROMPT = "A red bicycle parked beside a green tree."
-
-SEED = 42
-NUM_STEPS = 20
-GUIDANCE_SCALE = 7.5
-
+import config
 
 # Check that a GPU is available.
 if not torch.cuda.is_available():
@@ -20,10 +11,9 @@ if not torch.cuda.is_available():
 
 print("GPU:", torch.cuda.get_device_name(0))
 
-
 # Load the pretrained Stable Diffusion pipeline.
 pipeline = StableDiffusionPipeline.from_pretrained(
-    MODEL_ID,
+    config.MODEL_ID,
     torch_dtype=torch.float16,
     use_safetensors=True
 )
@@ -33,22 +23,43 @@ pipeline = pipeline.to("cuda")
 
 print("Scheduler:", type(pipeline.scheduler).__name__) # print name of class
 
+# If requested, enable fixed-interval caching
+if config.USE_CACHE:
+    from DeepCache import DeepCacheSDHelper
+
+    helper = DeepCacheSDHelper(pipe=pipeline) # we're passing the pipeline we already loaded. We're not creating another Stable Diffusion Pipeline.
+
+    helper.set_params(
+        cache_interval=config.CACHE_INTERVAL,
+        cache_branch_id=config.CACHE_BRANCH_ID
+    )
+
+    helper.enable() # the helper modifies the relevant execution behavior of the pipeline to support feature caching.
+    print("DeepCache enabled.")
+
+else:
+    print("DeepCache disabled.")
+
 
 # Create a reproducible random generator.
 generator = torch.Generator(device="cuda") # RNG on an NVIDIA GPU (for the initial random noise)
-generator.manual_seed(SEED)
-
+generator.manual_seed(config.SEED)
 
 # Generate an image without feature caching.
 result = pipeline(
-    prompt=PROMPT,
+    prompt=config.PROMPT,
     generator=generator,
-    num_inference_steps=NUM_STEPS,
-    guidance_scale=GUIDANCE_SCALE,
-    height=512,
-    width=512
+    num_inference_steps=config.NUM_STEPS,
+    guidance_scale=config.GUIDANCE_SCALE,
+    height=config.IMAGE_HEIGHT,
+    width=config.IMAGE_WIDTH
 )
 
+# Restore ordinary inference behavior after generation.
+if config.USE_CACHE:
+    helper.disable()
+
+# Access the generated image    
 image = result.images[0]
 
 
@@ -56,8 +67,15 @@ image = result.images[0]
 output_dir = Path("results")
 output_dir.mkdir(parents=True, exist_ok=True)
 
-output_path = output_dir / "baseline_test.png"
+# Select the output filename based on the caching mode.
+if config.USE_CACHE:
+    output_name = config.CACHE_OUTPUT_NAME
+
+else:
+    output_name = config.OUTPUT_NAME
+
+output_path = output_dir / output_name
+
 
 image.save(output_path)
-
 print("Image saved to:", output_path)
