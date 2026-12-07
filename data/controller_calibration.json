@@ -1,0 +1,7 @@
+{
+    "calibration_factor": 4.250644087155512,
+    "num_captions": 50,
+    "valid_observations": 279,
+    "source": "results/coco_calibration_traces.csv",
+    "method": "Median per caption, then median across captions"
+}

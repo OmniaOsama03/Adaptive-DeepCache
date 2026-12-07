@@ -45,7 +45,3 @@ class FeatureChangeEstimator:
         # Forget the previous refresh when starting a new image.
         self.last_refresh_latent = None
 
-def reset(self):
-    # Forget the previous refresh when starting a new image.
-    self.last_refresh_latent = None
-        

@@ -4,13 +4,16 @@ from src.feature_change import calculate_feature_change
 
 class AdaptiveDeepCacheHelper(DeepCacheSDHelper): # inherits the existing functionality of DeepCacheSDHelper
 
-    def __init__(self, pipe, controller, estimator):
+    def __init__(self, pipe, controller, estimator, record_feature_changes=True):
 
         # Initialize the original DeepCache helper.
         super().__init__(pipe=pipe)
 
         self.controller = controller
         self.estimator = estimator
+
+        # Allow experiments to disable unnecessary feature comparisons (used to evaluate the diff budget values).
+        self.record_feature_changes = record_feature_changes
 
         # Information about the current denoising step.
         self.step = 0
@@ -75,7 +78,7 @@ class AdaptiveDeepCacheHelper(DeepCacheSDHelper): # inherits the existing functi
             # Keep the previous feature before a full refresh replaces it.
             old_feature = None
 
-            if self.refresh_this_step:
+            if self.refresh_this_step and self.record_feature_changes:
                 old_feature = self.cached_output.get(middle_block_key)
 
             # Execute the U-Net using DeepCache's wrapped blocks. Pass same arguments to original forward method
