@@ -1,6 +1,13 @@
 # Python virtual environment
 .venv/
 
+# Separate GenEval environment
+.venv-geneval/
+
+
+# GenEval pretrained model weights
+.geneval-models/
+
 # Python-generated files
 __pycache__/
 *.pyc

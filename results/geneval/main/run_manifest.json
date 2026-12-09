@@ -1,0 +1,86 @@
+{
+  "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "model_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "git_commit": "8099f170badf48bddcfea617dc46f917eb76ce14",
+  "python_version": "3.10.5",
+  "torch_version": "2.3.1+cu118",
+  "cuda_version": "11.8",
+  "diffusers_version": "0.29.2",
+  "deepcache_version": "0.1.1",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "scheduler": "DDIMScheduler",
+  "steps": 20,
+  "resolution": [
+    512,
+    512
+  ],
+  "seed": 42,
+  "guidance_scales": [
+    5.0,
+    7.5,
+    9.0
+  ],
+  "cache_branch_id": 0,
+  "max_cache_age": 5,
+  "miss_factor": 1.5,
+  "calibration_factor": 4.250644087155512,
+  "configurations": [
+    {
+      "name": "no_cache",
+      "kind": "no_cache"
+    },
+    {
+      "name": "fixed_2",
+      "kind": "fixed",
+      "interval": 2
+    },
+    {
+      "name": "fixed_3",
+      "kind": "fixed",
+      "interval": 3
+    },
+    {
+      "name": "fixed_5",
+      "kind": "fixed",
+      "interval": 5
+    },
+    {
+      "name": "adaptive_low",
+      "kind": "adaptive",
+      "budget": 0.1939916020207913,
+      "use_guard": false
+    },
+    {
+      "name": "adaptive_medium",
+      "kind": "adaptive",
+      "budget": 0.3230481484919765,
+      "use_guard": false
+    },
+    {
+      "name": "adaptive_high",
+      "kind": "adaptive",
+      "budget": 0.6191344947513362,
+      "use_guard": false
+    },
+    {
+      "name": "guarded_low",
+      "kind": "adaptive",
+      "budget": 0.1939916020207913,
+      "use_guard": true
+    },
+    {
+      "name": "guarded_medium",
+      "kind": "adaptive",
+      "budget": 0.3230481484919765,
+      "use_guard": true
+    },
+    {
+      "name": "guarded_high",
+      "kind": "adaptive",
+      "budget": 0.6191344947513362,
+      "use_guard": true
+    }
+  ],
+  "prompts_file": "data/geneval/geneval_subset_120.jsonl",
+  "prompt_count": 120
+}

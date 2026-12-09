@@ -1,0 +1,121 @@
+prompt_id,original_index,category,prompt
+00000,3,single_object,a photo of a clock
+00001,4,single_object,a photo of a carrot
+00002,11,single_object,a photo of a potted plant
+00003,12,single_object,a photo of a snowboard
+00004,13,single_object,a photo of a zebra
+00005,14,single_object,a photo of a parking meter
+00006,17,single_object,a photo of a car
+00007,27,single_object,a photo of a dog
+00008,28,single_object,a photo of a tie
+00009,29,single_object,a photo of a laptop
+00010,31,single_object,a photo of a sandwich
+00011,35,single_object,a photo of a chair
+00012,45,single_object,a photo of an elephant
+00013,54,single_object,a photo of a tv remote
+00014,64,single_object,a photo of a boat
+00015,68,single_object,a photo of a cake
+00016,69,single_object,a photo of a wine glass
+00017,71,single_object,a photo of a bus
+00018,77,single_object,a photo of a sports ball
+00019,78,single_object,a photo of a bear
+00020,80,two_object,a photo of a bench and a sports ball
+00021,91,two_object,a photo of a hair drier and a bear
+00022,92,two_object,a photo of a knife and a zebra
+00023,93,two_object,a photo of a couch and a wine glass
+00024,99,two_object,a photo of a toilet and a computer mouse
+00025,100,two_object,a photo of a bottle and a refrigerator
+00026,107,two_object,a photo of a vase and a spoon
+00027,108,two_object,a photo of a skateboard and a sink
+00028,115,two_object,a photo of a laptop and a carrot
+00029,123,two_object,a photo of a fire hydrant and a tennis racket
+00030,125,two_object,a photo of a pizza and a book
+00031,128,two_object,a photo of a computer mouse and a zebra
+00032,133,two_object,a photo of a computer keyboard and a microwave
+00033,134,two_object,a photo of a scissors and a bird
+00034,137,two_object,a photo of a handbag and a refrigerator
+00035,149,two_object,a photo of a person and an apple
+00036,155,two_object,a photo of a frisbee and an apple
+00037,163,two_object,a photo of a couch and a snowboard
+00038,169,two_object,a photo of a baseball bat and a bear
+00039,177,two_object,a photo of a cell phone and a horse
+00040,184,counting,a photo of two bears
+00041,187,counting,a photo of two toothbrushs
+00042,189,counting,a photo of three tennis rackets
+00043,193,counting,a photo of four computer keyboards
+00044,194,counting,a photo of three sinks
+00045,203,counting,a photo of two snowboards
+00046,208,counting,a photo of three zebras
+00047,212,counting,a photo of four baseball gloves
+00048,216,counting,a photo of three fire hydrants
+00049,223,counting,a photo of four stop signs
+00050,225,counting,a photo of three refrigerators
+00051,227,counting,a photo of three giraffes
+00052,233,counting,a photo of two carrots
+00053,237,counting,a photo of two cars
+00054,244,counting,a photo of two teddy bears
+00055,247,counting,a photo of three birds
+00056,248,counting,a photo of four boats
+00057,249,counting,a photo of four microwaves
+00058,255,counting,a photo of three benchs
+00059,256,counting,a photo of four frisbees
+00060,268,colors,a photo of a purple suitcase
+00061,271,colors,a photo of a purple elephant
+00062,279,colors,a photo of a red vase
+00063,280,colors,a photo of a purple pizza
+00064,285,colors,a photo of a brown computer keyboard
+00065,293,colors,a photo of a white scissors
+00066,294,colors,a photo of a pink cell phone
+00067,304,colors,a photo of a red giraffe
+00068,305,colors,a photo of a brown bear
+00069,306,colors,a photo of a black train
+00070,307,colors,a photo of an orange laptop
+00071,317,colors,a photo of a brown toaster
+00072,327,colors,a photo of a red scissors
+00073,336,colors,a photo of a blue clock
+00074,340,colors,a photo of a black vase
+00075,341,colors,a photo of a black backpack
+00076,344,colors,a photo of a red backpack
+00077,346,colors,a photo of an orange toaster
+00078,348,colors,a photo of a pink parking meter
+00079,352,colors,a photo of a red cake
+00080,357,position,a photo of a fork above a hair drier
+00081,360,position,a photo of a bird below a skateboard
+00082,361,position,a photo of an apple above a tv
+00083,373,position,a photo of a cake below a baseball bat
+00084,380,position,a photo of a hair drier below an elephant
+00085,381,position,a photo of a tennis racket right of a spoon
+00086,382,position,a photo of a wine glass right of a hot dog
+00087,384,position,a photo of a carrot left of an orange
+00088,387,position,a photo of a cat below a baseball glove
+00089,393,position,a photo of a hair drier left of a toilet
+00090,394,position,a photo of a cow left of a stop sign
+00091,401,position,a photo of a bed right of a sports ball
+00092,404,position,a photo of a vase above a fire hydrant
+00093,412,position,a photo of a suitcase left of a banana
+00094,424,position,a photo of a zebra below a computer keyboard
+00095,434,position,a photo of a frisbee above a truck
+00096,440,position,a photo of a vase right of a horse
+00097,441,position,a photo of a bear above a spoon
+00098,451,position,a photo of a donut below a cat
+00099,452,position,a photo of a couch left of a toaster
+00100,470,color_attr,a photo of a blue laptop and a brown bear
+00101,471,color_attr,a photo of a green teddy bear and a brown kite
+00102,480,color_attr,a photo of a purple tennis racket and a black sink
+00103,484,color_attr,a photo of a white handbag and a red giraffe
+00104,486,color_attr,a photo of a pink handbag and a black scissors
+00105,493,color_attr,a photo of a yellow sports ball and a green boat
+00106,499,color_attr,a photo of a white boat and an orange hot dog
+00107,503,color_attr,a photo of a blue cow and a black computer keyboard
+00108,504,color_attr,a photo of a yellow pizza and a green oven
+00109,507,color_attr,a photo of a green surfboard and an orange oven
+00110,511,color_attr,a photo of a red giraffe and a black cell phone
+00111,516,color_attr,a photo of an orange motorcycle and a pink donut
+00112,521,color_attr,a photo of an orange handbag and a red car
+00113,524,color_attr,a photo of a black potted plant and a yellow toilet
+00114,525,color_attr,a photo of a brown dining table and a white suitcase
+00115,527,color_attr,a photo of a green suitcase and a blue boat
+00116,535,color_attr,a photo of a yellow handbag and a blue refrigerator
+00117,536,color_attr,a photo of a pink broccoli and a red sink
+00118,544,color_attr,a photo of an orange cow and a purple sandwich
+00119,548,color_attr,a photo of a yellow bicycle and a red motorcycle

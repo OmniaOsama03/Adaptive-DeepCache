@@ -1,3 +1,5 @@
+import time
+
 from DeepCache import DeepCacheSDHelper
 from src.feature_change import calculate_feature_change
 
@@ -57,6 +59,9 @@ class AdaptiveDeepCacheHelper(DeepCacheSDHelper): # inherits the existing functi
             # Receives the same arguments that the U-Net normally receives
             current_latent = args[0]
 
+            # Measure the time required to make a refresh decision.
+            decision_start = time.perf_counter()
+
             # Estimate how much the cached features have changed.
             if self.step == 0:
                 estimated_change = 0.0
@@ -71,6 +76,8 @@ class AdaptiveDeepCacheHelper(DeepCacheSDHelper): # inherits the existing functi
                 self.step,
                 estimated_change
             )
+
+            decision_seconds = time.perf_counter() - decision_start
 
             # Identify the middle-block feature stored by DeepCache.
             middle_block_key = ("mid", "mid_block", 0, 0)
@@ -87,8 +94,13 @@ class AdaptiveDeepCacheHelper(DeepCacheSDHelper): # inherits the existing functi
             # No observed feature change is available during cached steps.
             observed_change = None
 
+            # No update is needed when features are reused.
+            update_seconds = 0.0
+
             # If we refreshed, update the controller and estimator.
             if self.refresh_this_step:
+                
+                update_start = time.perf_counter()
 
                 # Compare features only if a previous refresh exists.
                 if old_feature is not None:
@@ -112,6 +124,8 @@ class AdaptiveDeepCacheHelper(DeepCacheSDHelper): # inherits the existing functi
 
                 self.refresh_steps.append(self.step)
 
+                update_seconds = time.perf_counter() - update_start
+
 
             # Record what happened during this denoising step.
             self.step_records.append({
@@ -120,7 +134,9 @@ class AdaptiveDeepCacheHelper(DeepCacheSDHelper): # inherits the existing functi
                 "refreshed": self.refresh_this_step,
                 "observed_change": observed_change,
                 "guard_forced": guard_forced,
-                "guard_activated": self.controller.force_next_refresh
+                "guard_activated": self.controller.force_next_refresh,
+                "decision_seconds": decision_seconds,
+                "update_seconds": update_seconds
             })
 
             # Move to the next denoising step.

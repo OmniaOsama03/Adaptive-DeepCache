@@ -1,0 +1,41 @@
+configuration,operation,mean_self_cuda_time_ms,percent_of_self_cuda_time
+no_cache,aten::cudnn_convolution,496.5626666666667,19.481885179537016
+no_cache,aten::_efficient_attention_forward,296.127,11.618094955240476
+no_cache,"fmha_cutlassF_f16_aligned_64x64_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 64, 64, 64, true, true>::Params)",249.94966666666667,9.80639712476079
+no_cache,sm70_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor8x8x4_execute_kernel_cudnn,187.02766666666665,7.3377476237911345
+no_cache,aten::addmm,147.41533333333334,5.783617638800559
+no_cache,"void cudnn::ops::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::ops::nchw2nhwc_params_t<float>, __half const*, __half*)",141.24333333333334,5.541468553902038
+no_cache,aten::native_group_norm,66.114,2.5938827930947492
+no_cache,aten::mm,62.532999999999994,2.4533876743290977
+no_cache,volta_fp16_s884gemm_fp16_128x128_ldg8_relu_f2f_stages_32x1_tn,59.197,2.322504760002872
+no_cache,"void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::Half> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::Half> const&)::{lambda(int)#1})",43.697,1.71438570363102
+fixed_3,aten::cudnn_convolution,214.46933333333334,19.026766666844097
+fixed_3,aten::_efficient_attention_forward,136.75066666666666,12.131911755225493
+fixed_3,"fmha_cutlassF_f16_aligned_64x64_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 64, 64, 64, true, true>::Params)",119.57366666666667,10.608044608548512
+fixed_3,sm70_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor8x8x4_execute_kernel_cudnn,78.48466666666667,6.962811029354795
+fixed_3,aten::addmm,63.525666666666666,5.635714991214202
+fixed_3,"void cudnn::ops::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::ops::nchw2nhwc_params_t<float>, __half const*, __half*)",54.279666666666664,4.815450938226173
+fixed_3,aten::native_group_norm,38.11566666666666,3.381452652210762
+fixed_3,"void at::native::(anonymous namespace)::RowwiseMomentsCUDAKernel<c10::Half>(long, c10::Half, c10::Half const*, c10::Half*, c10::Half*)",25.507,2.262867748168467
+fixed_3,aten::mm,24.667333333333332,2.188376250963303
+fixed_3,volta_fp16_s884gemm_fp16_128x128_ldg8_relu_f2f_stages_32x1_tn,23.44066666666667,2.0795518326564335
+adaptive_medium,aten::cudnn_convolution,303.02566666666667,19.494686485943998
+adaptive_medium,aten::_efficient_attention_forward,187.74433333333332,12.078240625973043
+adaptive_medium,"fmha_cutlassF_f16_aligned_64x64_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 64, 64, 64, true, true>::Params)",161.44899999999998,10.386571121486428
+adaptive_medium,sm70_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor8x8x4_execute_kernel_cudnn,112.65733333333333,7.247634887943997
+adaptive_medium,aten::addmm,89.747,5.773734110710147
+adaptive_medium,"void cudnn::ops::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::ops::nchw2nhwc_params_t<float>, __half const*, __half*)",81.60533333333333,5.24995260769205
+adaptive_medium,aten::native_group_norm,46.82,3.012092115206626
+adaptive_medium,aten::mm,36.498666666666665,2.348085136314002
+adaptive_medium,volta_fp16_s884gemm_fp16_128x128_ldg8_relu_f2f_stages_32x1_tn,34.69233333333333,2.2318774816628224
+adaptive_medium,"void at::native::(anonymous namespace)::RowwiseMomentsCUDAKernel<c10::Half>(long, c10::Half, c10::Half const*, c10::Half*, c10::Half*)",30.456333333333333,1.9593609887107661
+guarded_medium,aten::cudnn_convolution,331.0156666666667,19.61485981470859
+guarded_medium,aten::_efficient_attention_forward,203.177,12.03957629167516
+guarded_medium,"fmha_cutlassF_f16_aligned_64x64_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 64, 64, 64, true, true>::Params)",174.03933333333336,10.312977509358591
+guarded_medium,sm70_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor8x8x4_execute_kernel_cudnn,123.734,7.332054971153892
+guarded_medium,aten::addmm,98.04033333333332,5.809535886581306
+guarded_medium,"void cudnn::ops::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::ops::nchw2nhwc_params_t<float>, __half const*, __half*)",90.10366666666665,5.339236079836799
+guarded_medium,aten::native_group_norm,49.449333333333335,2.9301988967212935
+guarded_medium,aten::mm,40.17066666666667,2.3803767455016347
+guarded_medium,volta_fp16_s884gemm_fp16_128x128_ldg8_relu_f2f_stages_32x1_tn,38.24333333333333,2.2661695433766145
+guarded_medium,"void at::native::(anonymous namespace)::RowwiseMomentsCUDAKernel<c10::Half>(long, c10::Half, c10::Half const*, c10::Half*, c10::Half*)",31.989333333333335,1.8955788262770585
