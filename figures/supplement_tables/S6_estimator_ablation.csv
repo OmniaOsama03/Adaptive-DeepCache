@@ -1,0 +1,5 @@
+method,observed_refresh_steps,calibrated_mae,uncalibrated_mae,calibrated_severe_underestimate_pct,uncalibrated_severe_underestimate_pct
+guarded_low,5289,0.23892436,0.25090609,28.24730573,93.49593496
+guarded_medium,4034,0.28694771,0.30793401,30.09419931,94.07535944
+guarded_high,2570,0.40029512,0.42702009,29.88326848,94.55252918
+all,11893,0.29008462,0.30830654,29.22727655,93.92079374
